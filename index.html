@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PREVISÃO DO TEMPO</title>
+    <meta name="description" content="Veja a previsão do tempo de qualquer cidade do mundo. O fundo muda conforme o clima." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css""" />
+  </head>
+  <body>
+    <!-- Fundos: um por tipo de clima, o JS mostra só um -->
+    <div class="sky" data-t="clear-day"></div>
+    <div class="sky" data-t="clear-night"></div>
+    <div class="sky" data-t="cloudy"></div>
+    <div class="sky" data-t="fog"></div>
+    <div class="sky" data-t="rain"></div>
+    <div class="sky" data-t="snow"></div>
+    <div class="sky" data-t="storm"></div>
+    <div class="fx" id="fx" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <header>
+        <div class="logo">
+          <span class="mark" aria-hidden="true"></span>
+          <span class="nome"><b>PREVISÃO</b><i>DO TEMPO</i></span>
+        </div>
+        <div class="search">
+          <form id="form" autocomplete="off">
+            <input id="q" type="search" placeholder="Buscar cidade" aria-label="Buscar cidade" required />
+            <button type="submit">Buscar</button>
+            <button type="button" id="geo" title="Usar minha localização" aria-label="Usar minha localização">
+              ◎
+            </button>
+          </form>
+          <ul id="sugestoes" class="sugestoes" hidden></ul>
+        </div>
+      </header>
+
+      <main>
+        <p id="status" role="status">Carregando...</p>
+
+        <section class="card" id="card" hidden>
+          <div class="lugar">
+            <h1 id="cidade"></h1>
+            <p id="hora"></p>
+          </div>
+
+          <div class="agora">
+            <div class="tempbox">
+              <small class="rot" id="rot"></small>
+              <span class="temp" id="temp"></span>
+            </div>
+            <div>
+              <p class="cond" id="cond"></p>
+              <p class="sens" id="sens"></p>
+            </div>
+          </div>
+
+          <dl class="detalhes">
+            <div>
+              <dt id="lUmid">Umidade</dt>
+              <dd id="umid"></dd>
+            </div>
+            <div>
+              <dt id="lVento">Vento</dt>
+              <dd id="vento"></dd>
+            </div>
+            <div>
+              <dt>Mín / Máx</dt>
+              <dd id="minmax"></dd>
+            </div>
+          </dl>
+
+          <div class="grafico">
+            <div class="abas" id="abas" role="group" aria-label="Tipo de gráfico">
+              <button type="button" data-a="temp" aria-pressed="true">Temperatura</button>
+              <button type="button" data-a="chuva" aria-pressed="false">Chuva</button>
+              <button type="button" data-a="vento" aria-pressed="false">Vento</button>
+            </div>
+            <div class="rolagem">
+              <svg id="svg" viewBox="0 0 720 190" role="img" aria-label="Gráfico hora a hora do dia escolhido"></svg>
+            </div>
+          </div>
+
+          <ol class="dias" id="dias" aria-label="Previsão dos próximos dias"></ol>
+          <p class="dica">Clique em um dia para ver a previsão e o fundo do clima dele.</p>
+          <p class="fonte">
+            Fonte: modelos meteorológicos do
+            <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. Os valores podem diferir de
+            outros sites.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
